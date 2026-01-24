@@ -5,327 +5,304 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="VH Innovation - Our Range of Precision Engineering Products">
     <meta name="author" content="VH Innovation">
 
-    <title>VH Innovation - Our Products</title>
-    
-    <link href="assets/css/themify-icons.css" rel="stylesheet">
-    <link href="assets/css/flaticon.css" rel="stylesheet">
-    <link href="assets/css/bootstrap.min.css" rel="stylesheet">
-    <link href="assets/css/animate.css" rel="stylesheet">
-    <link href="assets/css/owl.carousel.css" rel="stylesheet">
-    <link href="assets/css/owl.theme.css" rel="stylesheet">
-    <link href="assets/css/slick.css" rel="stylesheet">
-    <link href="assets/css/slick-theme.css" rel="stylesheet">
-    <link href="assets/css/swiper.min.css" rel="stylesheet">
-    <link href="assets/css/odometer-theme-default.css" rel="stylesheet">
-    <link href="assets/css/owl.transitions.css" rel="stylesheet">
-    <link href="assets/css/jquery.fancybox.css" rel="stylesheet">
-    <link href="assets/css/style.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+    <title>Our Products - VH Innovation</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#131e4a', // Navy Blue
+                        secondary: '#fd5f17', // Orange
+                        lightGray: '#f8f9fa',
+                        textGray: '#666666',
+                        borderGray: '#e5e7eb'
+                    },
+                    fontFamily: {
+                        sans: ['Roboto', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        .map-bg {
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/World_map_blank_without_borders.svg/2000px-World_map_blank_without_borders.svg.png');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.05;
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+        }
+        /* Product Card Hover Effect */
+        .product-card { transition: all 0.3s ease-in-out; }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+    </style>
 </head>
 
-<body>
-    <!-- WhatsApp Float Button -->
-    <a href="https://api.whatsapp.com/send?phone=916358902255&text=Hello%20VH%20Innovation,%20I'm%20looking%20for" class="float" target="_blank">
-        <i class="fa fa-whatsapp my-float"></i>
+<body class="font-sans text-textGray antialiased bg-white">
+
+    <a href="https://api.whatsapp.com/send?phone=916358902255" class="fixed w-[60px] h-[60px] bottom-[40px] right-[40px] bg-[#25D366] text-white rounded-full text-center text-[30px] shadow-lg z-50 flex items-center justify-center hover:scale-110 transition-transform duration-300" target="_blank">
+        <i class="fab fa-whatsapp"></i>
     </a>
 
-    <!-- start page-wrapper -->
-    <div class="page-wrapper">
+    <div class="bg-white py-2 border-b border-gray-100 hidden md:block">
+        <div class="container mx-auto px-4 flex justify-end items-center gap-6 text-sm text-primary font-medium">
+            <a href="tel:+916358902255" class="hover:text-secondary transition"><i class="fa fa-phone mr-2 text-secondary"></i> +91 6358902255</a>
+            <a href="mailto:sales1.vhinnovation@gmail.com" class="hover:text-secondary transition"><i class="fa fa-envelope mr-2 text-secondary"></i> sales1.vhinnovation@gmail.com</a>
+        </div>
+    </div>
 
-        <!-- start preloader -->
-        <div class="preloader">
-            <div class="loader">
-                <div class="gear two">
-                    <svg viewbox="0 0 100 100" fill="#131e4a">
-                        <path d="M97.6,55.7V44.3l-13.6-2.9c-0.8-3.3-2.1-6.4-3.9-9.3l7.6-11.7l-8-8L67.9,20c-2.9-1.7-6-3.1-9.3-3.9L55.7,2.4H44.3l-2.9,13.6      c-3.3,0.8-6.4,2.1-9.3,3.9l-11.7-7.6l-8,8L20,32.1c-1.7,2.9-3.1,6-3.9,9.3L2.4,44.3v11.4l13.6,2.9c0.8,3.3,2.1,6.4,3.9,9.3      l-7.6,11.7l8,8L32.1,80c2.9,1.7,6,3.1,9.3,3.9l2.9,13.6h11.4l2.9-13.6c3.3-0.8,6.4-2.1,9.3-3.9l11.7,7.6l8-8L80,67.9      c1.7-2.9,3.1-6,3.9-9.3L97.6,55.7z M50,65.6c-8.7,0-15.6-7-15.6-15.6s7-15.6,15.6-15.6s15.6,7,15.6,15.6S58.7,65.6,50,65.6z"></path>
-                    </svg>
+    <header class="bg-white shadow-sm sticky top-0 z-40">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center gap-2">
+                    <img src="assets/images/Vhlogo-preview.png" alt="VH Innovation" class="max-h-[60px]">
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-8 font-heading font-medium text-primary">
+                    <a href="index.html" class="hover:text-secondary transition">Home</a>
+                    <a href="about.html" class="hover:text-secondary transition">About</a>
+                    <a href="services-s2.html" class="text-secondary">Products</a>
+                    <a href="services-s1.html" class="hover:text-secondary transition">Services</a>
+                    <a href="contact.html" class="bg-secondary text-white px-6 py-2 rounded hover:bg-primary transition text-sm uppercase">Get A Quote</a>
+                </nav>
+
+                <button class="lg:hidden text-2xl text-primary">
+                    <i class="fa fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="relative bg-primary py-24 lg:py-32 overflow-hidden">
+        <div class="map-bg"></div>
+        <div class="container mx-auto px-4 relative z-10 text-center">
+            <h1 class="text-4xl lg:text-5xl font-heading font-bold text-white mb-4 animate-fade-in-up">Our Products</h1>
+            <p class="text-gray-300 text-lg max-w-2xl mx-auto animate-fade-in-up delay-100">
+                [cite_start]Delivering the Best Global Industry Solutions with Precision & Quality[cite: 7].
+            </p>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            
+            <div class="text-center mb-16">
+                <span class="text-secondary font-bold uppercase tracking-widest text-sm block mb-2">What We Manufacture</span>
+                <h2 class="text-3xl lg:text-4xl font-heading font-bold text-primary">Range of Products</h2>
+                <div class="w-20 h-1 bg-secondary mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden group">
+                    <div class="h-64 bg-gray-100 flex items-center justify-center p-4 relative overflow-hidden">
+                        <img src="assets/images/services/shaft.jpg" alt="Metal Shaft" class="max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2 group-hover:text-secondary transition">Metal Shafts</h3>
+                        [cite_start]<p class="text-sm text-gray-500 mb-4 line-clamp-2">Splined shafts, heavy machinery parts, and custom drive shafts[cite: 76].</p>
+                        <a href="#" class="text-secondary font-bold text-sm uppercase tracking-wide hover:underline">View Details</a>
+                    </div>
                 </div>
-                <div class="gear three">
-                    <svg viewbox="0 0 100 100" fill="#fd5f17">
-                        <path d="M97.6,55.7V44.3l-13.6-2.9c-0.8-3.3-2.1-6.4-3.9-9.3l7.6-11.7l-8-8L67.9,20c-2.9-1.7-6-3.1-9.3-3.9L55.7,2.4H44.3l-2.9,13.6      c-3.3,0.8-6.4,2.1-9.3,3.9l-11.7-7.6l-8,8L20,32.1c-1.7,2.9-3.1,6-3.9,9.3L2.4,44.3v11.4l13.6,2.9c0.8,3.3,2.1,6.4,3.9,9.3      l-7.6,11.7l8,8L32.1,80c2.9,1.7,6,3.1,9.3,3.9l2.9,13.6h11.4l2.9-13.6c3.3-0.8,6.4-2.1,9.3-3.9l11.7,7.6l8-8L80,67.9      c1.7-2.9,3.1-6,3.9-9.3L97.6,55.7z M50,65.6c-8.7,0-15.6-7-15.6-15.6s7-15.6,15.6-15.6s15.6,7,15.6,15.6S58.7,65.6,50,65.6z"></path>
-                    </svg>
+
+                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden group">
+                    <div class="h-64 bg-gray-100 flex items-center justify-center p-4 relative overflow-hidden">
+                        <img src="assets/images/services/cnc-components.jpg" alt="CNC Parts" class="max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2 group-hover:text-secondary transition">CNC Machining Parts</h3>
+                        [cite_start]<p class="text-sm text-gray-500 mb-4 line-clamp-2">Precision machined components tailored for CNC applications[cite: 69].</p>
+                        <a href="#" class="text-secondary font-bold text-sm uppercase tracking-wide hover:underline">View Details</a>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden group">
+                    <div class="h-64 bg-gray-100 flex items-center justify-center p-4 relative overflow-hidden">
+                        <img src="assets/images/services/vmc-machined-parts.jpg" alt="VMC Parts" class="max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2 group-hover:text-secondary transition">VMC Machining Parts</h3>
+                        [cite_start]<p class="text-sm text-gray-500 mb-4 line-clamp-2">High-quality VMC machined components for complex geometries[cite: 69].</p>
+                        <a href="#" class="text-secondary font-bold text-sm uppercase tracking-wide hover:underline">View Details</a>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden group">
+                    <div class="h-64 bg-gray-100 flex items-center justify-center p-4 relative overflow-hidden">
+                        <img src="assets/images/services/metal-bushes.jpg" alt="Metal Bushes" class="max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2 group-hover:text-secondary transition">Metal Bushes</h3>
+                        [cite_start]<p class="text-sm text-gray-500 mb-4 line-clamp-2">Durable metal bushings and sleeves for industrial machinery[cite: 69].</p>
+                        <a href="#" class="text-secondary font-bold text-sm uppercase tracking-wide hover:underline">View Details</a>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden group">
+                    <div class="h-64 bg-gray-100 flex items-center justify-center p-4 relative overflow-hidden">
+                        <img src="assets/images/services/MetalFlange.jpg" alt="Metal Flange" class="max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2 group-hover:text-secondary transition">Metal Flanges</h3>
+                        [cite_start]<p class="text-sm text-gray-500 mb-4 line-clamp-2">SS Flanges, SAE Flanges, and custom industrial fittings[cite: 74].</p>
+                        <a href="#" class="text-secondary font-bold text-sm uppercase tracking-wide hover:underline">View Details</a>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden group">
+                    <div class="h-64 bg-gray-100 flex items-center justify-center p-4 relative overflow-hidden">
+                        <img src="assets/images/services/die-mould.jpg" alt="Die & Moulds" class="max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2 group-hover:text-secondary transition">Die & Moulds</h3>
+                        [cite_start]<p class="text-sm text-gray-500 mb-4 line-clamp-2">Injection Moulding, press tools, and precision dies[cite: 50].</p>
+                        <a href="#" class="text-secondary font-bold text-sm uppercase tracking-wide hover:underline">View Details</a>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden group">
+                    <div class="h-64 bg-gray-100 flex items-center justify-center p-4 relative overflow-hidden">
+                        <img src="assets/images/services/ClevisPin.jpg" alt="Pins" class="max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2 group-hover:text-secondary transition">Industrial Pins</h3>
+                        [cite_start]<p class="text-sm text-gray-500 mb-4 line-clamp-2">Clevis Pins, Cotter Pins, and Dowel Pins for assemblies[cite: 74].</p>
+                        <a href="#" class="text-secondary font-bold text-sm uppercase tracking-wide hover:underline">View Details</a>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden group">
+                    <div class="h-64 bg-gray-100 flex items-center justify-center p-4 relative overflow-hidden">
+                        <img src="assets/images/services/metal-fabrication_-the-original.png" alt="Fabrication" class="max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2 group-hover:text-secondary transition">Sheet Metal Fabrication</h3>
+                        [cite_start]<p class="text-sm text-gray-500 mb-4 line-clamp-2">Heavy fabrication and custom sheet metal components[cite: 11].</p>
+                        <a href="#" class="text-secondary font-bold text-sm uppercase tracking-wide hover:underline">View Details</a>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden group">
+                    <div class="h-64 bg-gray-100 flex items-center justify-center p-4 relative overflow-hidden">
+                        <img src="assets/images/services/3Dspares.jpg" alt="3D Printing" class="max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2 group-hover:text-secondary transition">3D Printed Parts</h3>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-2">Prototyping and customized 3D printed engineering components.</p>
+                        <a href="#" class="text-secondary font-bold text-sm uppercase tracking-wide hover:underline">View Details</a>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden group">
+                    <div class="h-64 bg-gray-100 flex items-center justify-center p-4 relative overflow-hidden">
+                        <img src="https://via.placeholder.com/400x300?text=Pharma+Parts" alt="Pharma Parts" class="max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2 group-hover:text-secondary transition">Pharmaceutical Parts</h3>
+                        [cite_start]<p class="text-sm text-gray-500 mb-4 line-clamp-2">Bottle filling, capsule filling parts, and star wheels[cite: 59].</p>
+                        <a href="#" class="text-secondary font-bold text-sm uppercase tracking-wide hover:underline">View Details</a>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden group">
+                    <div class="h-64 bg-gray-100 flex items-center justify-center p-4 relative overflow-hidden">
+                        <img src="https://via.placeholder.com/400x300?text=Hydro+Parts" alt="Hydro Parts" class="max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2 group-hover:text-secondary transition">Hydro Power Parts</h3>
+                        [cite_start]<p class="text-sm text-gray-500 mb-4 line-clamp-2">Labyrinth Rings, Wearing Rings, and Wicket Gates[cite: 64].</p>
+                        <a href="#" class="text-secondary font-bold text-sm uppercase tracking-wide hover:underline">View Details</a>
+                    </div>
+                </div>
+
+                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden group">
+                    <div class="h-64 bg-gray-100 flex items-center justify-center p-4 relative overflow-hidden">
+                        <img src="assets/images/services/injection-moulded-components.jpg" alt="Plastic Parts" class="max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-2 group-hover:text-secondary transition">Injection Molding</h3>
+                        [cite_start]<p class="text-sm text-gray-500 mb-4 line-clamp-2">High-quality plastic parts and injection moulded components[cite: 50].</p>
+                        <a href="#" class="text-secondary font-bold text-sm uppercase tracking-wide hover:underline">View Details</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-primary text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-heading font-bold mb-8">Materials We Work With</h2>
+            <div class="flex flex-wrap justify-center gap-4">
+                [cite_start]<span class="border border-white/30 px-6 py-3 rounded-full hover:bg-secondary hover:border-secondary transition cursor-default">Brass [cite: 21]</span>
+                [cite_start]<span class="border border-white/30 px-6 py-3 rounded-full hover:bg-secondary hover:border-secondary transition cursor-default">Copper [cite: 21]</span>
+                [cite_start]<span class="border border-white/30 px-6 py-3 rounded-full hover:bg-secondary hover:border-secondary transition cursor-default">Aluminium [cite: 21]</span>
+                [cite_start]<span class="border border-white/30 px-6 py-3 rounded-full hover:bg-secondary hover:border-secondary transition cursor-default">Stainless Steel (304/316/410) [cite: 21]</span>
+                [cite_start]<span class="border border-white/30 px-6 py-3 rounded-full hover:bg-secondary hover:border-secondary transition cursor-default">Titanium [cite: 21]</span>
+                [cite_start]<span class="border border-white/30 px-6 py-3 rounded-full hover:bg-secondary hover:border-secondary transition cursor-default">Mild Steel [cite: 21]</span>
+                [cite_start]<span class="border border-white/30 px-6 py-3 rounded-full hover:bg-secondary hover:border-secondary transition cursor-default">Teflon/PTFE [cite: 22]</span>
+                [cite_start]<span class="border border-white/30 px-6 py-3 rounded-full hover:bg-secondary hover:border-secondary transition cursor-default">Nylocast [cite: 22]</span>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-lightGray text-textGray pt-20 pb-8 border-t border-gray-200">
+        <div class="container mx-auto px-4 mb-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-primary font-bold text-lg mb-6 flex items-center gap-2"><i class="fa fa-map-marker-alt text-secondary"></i> Address</h3>
+                    <p class="text-sm leading-loose mb-4">284/9 Makarpura GIDC,<br>Near Lucky Chokdi, Makarpura,<br>Vadodara, Gujarat, India - 390010</p>
+                    <div class="social-links flex gap-4 mt-6"><a href="https://www.facebook.com/vh.innovation.5" class="text-primary hover:text-secondary text-xl"><i class="fab fa-facebook-f"></i></a></div>
+                </div>
+                <div>
+                    <h3 class="text-primary font-bold text-lg mb-6 flex items-center gap-2"><i class="fa fa-envelope text-secondary"></i> Contact</h3>
+                    <ul class="text-sm space-y-3">
+                        <li><a href="mailto:info.vhinnovation@gmail.com" class="hover:text-secondary">info.vhinnovation@gmail.com</a></li>
+                        <li><a href="mailto:sales1.vhinnovation@gmail.com" class="hover:text-secondary">sales1.vhinnovation@gmail.com</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-primary font-bold text-lg mb-6 flex items-center gap-2"><i class="fa fa-phone-alt text-secondary"></i> Phone</h3>
+                    <ul class="text-sm space-y-3">
+                        <li><a href="tel:+916358902255" class="hover:text-secondary">+91 6358902255</a></li>
+                        <li><a href="tel:+919586286633" class="hover:text-secondary">+91 9586286633</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-primary font-bold text-lg mb-6">Quick Links</h3>
+                    <ul class="text-sm space-y-2">
+                        <li><a href="index.html" class="hover:text-secondary"><i class="fa fa-angle-right mr-2"></i> Home</a></li>
+                        <li><a href="services-s2.html" class="hover:text-secondary"><i class="fa fa-angle-right mr-2"></i> Products</a></li>
+                    </ul>
                 </div>
             </div>
         </div>
-        <!-- end preloader -->
+        <div class="border-t border-gray-300 pt-8 text-center text-sm">
+            <p>&copy; 2025 VH Innovation. All Rights Reserved.</p>
+        </div>
+    </footer>
 
-        <!-- Start header -->
-        <header id="header" class="site-header header-style-1">
-            <nav class="navigation navbar navbar-default">
-                <div class="container-fluid">
-                    <div class="navbar-header">
-                        <button type="button" class="open-btn">
-                            <span class="sr-only">Toggle navigation</span>
-                            <span class="icon-bar"></span>
-                            <span class="icon-bar"></span>
-                            <span class="icon-bar"></span>
-                        </button>
-                        <a class="navbar-brand" href="index.html"><img src="assets/images/Vhlogo-preview.png" alt></a>
-                    </div>
-                    <a class="navbar-brand zoom"><img src="assets/images/ISOLogo.png" alt style="width:50px;height:50px;"></a>
-                    <div id="navbar" class="navbar-collapse collapse navigation-holder">
-                        <button class="close-navbar"><i class="ti-close"></i></button>
-                        <ul class="nav navbar-nav">
-                            <li><a href="index.html">Home</a></li>
-                            <li><a href="about.html">About</a></li>
-                            <li><a href="services-s2.html">Our product</a></li>
-                            <li><a href="services-s1.html">Our services</a></li>
-                            <li><a href="contact.html">Contact us</a></li>
-                        </ul>
-                    </div><!-- end of nav-collapse -->
-
-                    <div class="search-contact">
-                        <div class="contact">
-                            <div class="call">
-                                <i class="fi flaticon-call"></i>
-                                <p>Call us anytime</p>
-                                <h5>+91 6358902255</h5>
-                            </div>
-                            <a href="contact.html" class="theme-btn">Contact us</a>
-                        </div>
-                    </div>
-                </div><!-- end of container -->
-            </nav>
-        </header>
-        <!-- end of header -->
-
-
-        <!-- start page-title -->
-        <section class="page-title">
-            <div class="container">
-                <div class="row">
-                    <div class="col col-xs-12">
-                        <h2>Our product</h2>
-                    </div>
-                </div> <!-- end row -->
-            </div> <!-- end container -->
-        </section>        
-        <!-- end page-title -->
-
-
-        <!-- start service-section-s2 -->
-        <section class="service-section-s2 section-padding">
-            <div class="container">
-                <div class="row">
-                    <div class="col col-md-6">
-                        <div class="section-title-s2">
-                            <span>Our Industry Solutions</span>
-                            <h2>Delivering the Best Global Industry Services.</h2>
-                        </div>
-                    </div>
-                    <div class="col col-md-6">
-                        <div class="title-text">
-                            
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col col-xs-12">
-                        <div class="service-grids clearfix">
-                            <div class="grid">
-                                <img src="assets/images/services/shaft.jpg" alt>
-                                <h4><a href="#">Metal Shaft </a></h4>
-                            </div>
-                            <div class="grid">
-                                <img src="assets/images/services/cnc-components.jpg" alt>
-                                <h4><a href="#">CNC Machining Parts </a></h4>
-                            </div>
-                            <div class="grid">
-                                <img src="assets/images/services/vmc-machined-parts.jpg" alt>
-                                <h4><a href="#">VMC Machining Parts </a></h4>
-                            </div>
-                            <div class="grid">
-                                <img src="assets/images/services/metal-bushes.jpg" alt>
-                                <h4><a href="#">Metal Bush</a></h4>
-                            </div>
-                            <div class="grid">
-                                <img src="assets/images/services/ClevisPin.jpg" alt>
-                                <h4><a href="#">Clevis Pin</a></h4>
-                            </div>
-                            <div class="grid">
-                                <img src="assets/images/services/cutterpin.jpg" alt>
-                                <h4><a href="#">Cotter Pin</a></h4>
-                            </div>
-                            <div class="grid">
-                                <img src="assets/images/services/MetalFlange.jpg" alt>
-                                <h4><a href="#">Metal Flange</a></h4>
-                            </div>
-                            <div class="grid">
-                                <img src="assets/images/services/die-mould.jpg" alt>
-                                <h4><a href="#">Die & Moulds</a></h4>
-                            </div>
-                            
-                            <div class="grid">
-                                <img src="assets/images/services/industrial-jig-fixture.jpg" alt>
-                                <h4><a href="#">Jig & Fixture</a></h4>
-                            </div>
-                            <div class="grid">
-                                <img src="assets/images/services/injection-moulded-components.jpg" alt>
-                                <h4><a href="#">Sheet Metal Components </a></h4>
-                            </div>
-                            <div class="grid">
-                                <img src="assets/images/services/metal-fabrication_-the-original.png" alt>
-                                <h4><a href="#">Sheet metal Fabrication </a></h4>
-                            </div>
-                            <div class="grid">
-                                <img src="assets/images/services/FABRICATION.jpg" alt>
-                                <h4><a href="#">Heavy Febrication</a></h4>
-                            </div>
-                            <div class="grid">
-                                <img src="assets/images/services/3Dspares.jpg" alt>
-                                <h4><a href="#">3D Printed Components </a></h4>
-                            </div>
-                            <div class="grid">
-                                <img src="assets/images/services/pouch-packaging-machine-blades.jpg" alt>
-                                <h4><a href="#">Pouch Packing Blade </a></h4>
-                            </div>
-                            <div class="grid">
-                                <img src="assets/images/services/tc-ferrule-imported.jpg" alt>
-                                <h4><a href="#">TC Flange  </a></h4>
-                            </div>
-                            <div class="grid">
-                                <img src="assets/images/services/injection-moulded-components.jpg" alt>
-                                <h4><a href="#">Injection Molding Components (Plastic Parts) </a></h4>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div> <!-- end container -->
-        </section>
-        <!-- end service-section-s2 -->
-        
-
-       <!-- start cta-section -->
-        <section class="cta-section">
-            <div class="container">
-                <div class="row">
-                    <div class="col col-lg-6 col-md-6">
-                        <div class="cta-text">
-                            <h3>Lets Get in Touch!</h3>
-                        </div>
-                    </div>
-                    <div class="col col-lg-6 col-md-6">
-                        <div class="contact-info">
-                            <div>
-                                <i class="fi flaticon-call"></i>
-                                <h4>Call us</h4>
-                                <p>+91 6358902255</p>
-                            </div>
-                            <div>
-                                <i class="fi flaticon-contact"></i>
-                                <h4>Email us</h4>
-                                <p>sales1.vhinnovation@gmail.com</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div> <!-- end container -->
-        </section>
-        <!-- end cta-section -->
-
-
-        <!-- start site-footer -->
-        <footer class="site-footer">
-            <div class="upper-footer">
-                <div class="container">
-                    <div class="row">
-                        <div class="col col-lg-5 col-md-3 col-sm-6">
-                            <div class="widget about-widget">
-                                <div class="logo widget-title">
-                                    <img src="assets/images/Vhlogo-preview.png" alt>
-                                </div>
-                                <p>
-                                    To give customer satisfaction through high quality products and the
-                                    best services with competitive pricing.
-                                </p>
-                                <div class="social-icons">
-                                    <ul>
-                                        <li><a href="#"><i class="ti-facebook"></i></a></li>
-                                        <li><a href="#"><i class="ti-twitter-alt"></i></a></li>
-                                        <li><a href="#"><i class="ti-linkedin"></i></a></li>
-                                        <li><a href="#"><i class="ti-pinterest"></i></a></li>
-                                        <li><a href="#"><i class="ti-vimeo-alt"></i></a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col col-lg-4 col-md-3 col-sm-6">
-                            <div class="widget link-widget">
-                                <div class="widget-title">
-                                    <h3>Usefull Links</h3>
-                                </div>
-                                <ul>
-                                    <li><a href="about.html">About us</a></li>
-                                    <li><a href="services-s2.html">Our product</a></li>
-                                    <li><a href="contact.html">Contact us</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="col col-lg-3 col-md-3 col-sm-6">
-                            <div class="widget contact-widget service-link-widget">
-                                <div class="widget-title">
-                                    <h3>Our Address</h3>
-                                </div>
-                                <ul>
-                                    <li>Akshar Residency,B/H Bharat petrol pump,Vadsar, vadodara, Gujarat, India -390010</li>
-                                    <li><span>Phone:</span> +91 6358902255</li>
-                                    <li><span>Email:</span> sales1.vhinnovation@gmail.com</li>
-                                </ul>
-                            </div>
-                        </div>
-                       <!-- <div class="col col-lg-3 col-md-3 col-sm-6">
-                            <div class="widget newsletter-widget">
-                                <div class="widget-title">
-                                    <h3>Newsletter</h3>
-                                </div>
-                                <p>You will be notified when somthing new will be appear.</p>
-                                <form>
-                                    <div class="input-1">
-                                        <input type="email" class="form-control" placeholder="Email Address *" required>
-                                    </div>
-                                    <div class="submit clearfix">
-                                        <button type="submit"><i class="ti-email"></i></button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div> -->
-                    </div>
-                </div> <!-- end container -->
-            </div>
-            <div class="lower-footer">
-                <div class="container">
-                    <div class="row">
-                        <div class="separator"></div>
-                        <div class="col col-xs-12">
-                            <p class="copyright"><a href="templateshub.net">Templates Hub</a></p>
-                            <div class="extra-link">
-                                <ul>
-                                    <li><a href="#">About us</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </footer>
-        <!-- end site-footer -->
-
-    </div>
-    <!-- end of page-wrapper -->
-
-
-
-    <!-- All JavaScript files
-    ================================================== -->
-    <script src="assets/js/jquery.min.js"></script>
-    <script src="assets/js/bootstrap.min.js"></script>
-
-    <!-- Plugins for this template -->
-    <script src="assets/js/jquery-plugin-collection.js"></script>
-
-    <!-- Custom script for this template -->
-    <script src="assets/js/script.js"></script>
 </body>
 </html>
