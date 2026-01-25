@@ -15,13 +15,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        primary: '#131e4a', // Navy Blue
-                        secondary: '#fd5f17', // Orange
+                        primary: '#131e4a', // VH Navy Blue
+                        secondary: '#fd5f17', // VH Orange
                         lightGray: '#f8f9fa',
                         textGray: '#666666',
                         borderGray: '#e5e7eb'
@@ -30,14 +35,8 @@
                         sans: ['Roboto', 'sans-serif'],
                         heading: ['Poppins', 'sans-serif'],
                     },
-                    animation: {
-                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
-                    },
-                    keyframes: {
-                        fadeInUp: {
-                            '0%': { opacity: '0', transform: 'translateY(20px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
-                        }
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(0,0,0,0.08)',
                     }
                 }
             }
@@ -45,7 +44,21 @@
     </script>
 
     <style>
-        html { scroll-behavior: smooth; }
+        /* Smooth Scroll Setup */
+        html.lenis { width: auto; min-height: 100%; }
+        .lenis.lenis-smooth { scroll-behavior: auto; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #fd5f17; border-radius: 4px; }
+
+        /* Utils */
+        .gsap-reveal { opacity: 0; transform: translateY(30px); }
+        
+        /* Map Background Pattern */
         .map-bg {
             background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/World_map_blank_without_borders.svg/2000px-World_map_blank_without_borders.svg.png');
             background-size: cover;
@@ -53,27 +66,31 @@
             opacity: 0.05;
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
         }
-        /* Reveal Animation Utility */
-        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
-        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Modal Transitions */
+        .modal { transition: opacity 0.3s ease, visibility 0.3s ease; opacity: 0; visibility: hidden; }
+        .modal.active { opacity: 1; visibility: visible; }
+        .modal-content { transform: scale(0.9); transition: transform 0.3s ease; }
+        .modal.active .modal-content { transform: scale(1); }
     </style>
 </head>
 
-<body class="font-sans text-textGray antialiased bg-white">
+<body class="font-sans text-textGray antialiased bg-white overflow-x-hidden">
 
-    <a href="https://api.whatsapp.com/send?phone=916358902255" class="fixed w-[60px] h-[60px] bottom-[40px] right-[40px] bg-[#25D366] text-white rounded-full text-center text-[30px] shadow-lg z-50 flex items-center justify-center hover:scale-110 transition-transform duration-300" target="_blank">
+    <a href="https://api.whatsapp.com/send?phone=916358902255" class="fixed w-[60px] h-[60px] bottom-[40px] right-[40px] bg-[#25D366] text-white rounded-full text-center text-[30px] shadow-lg z-50 flex items-center justify-center hover:scale-110 hover:shadow-green-500/50 transition-all duration-300 ease-out" target="_blank">
         <i class="fab fa-whatsapp"></i>
     </a>
 
     <div class="bg-white py-2 border-b border-gray-100 hidden md:block">
         <div class="container mx-auto px-4 flex justify-end items-center gap-6 text-sm text-primary font-medium">
-            <a href="tel:+916358902255" class="hover:text-secondary transition"><i class="fa fa-phone mr-2 text-secondary"></i> +91 6358902255</a>
-            <a href="mailto:sales1.vhinnovation@gmail.com" class="hover:text-secondary transition"><i class="fa fa-envelope mr-2 text-secondary"></i> sales1.vhinnovation@gmail.com</a>
+            <a href="tel:+916358902255" class="hover:text-secondary transition transform hover:-translate-y-0.5 inline-block"><i class="fa fa-phone mr-2 text-secondary"></i> +91 6358902255</a>
+            <a href="mailto:sales1.vhinnovation@gmail.com" class="hover:text-secondary transition transform hover:-translate-y-0.5 inline-block"><i class="fa fa-envelope mr-2 text-secondary"></i> sales1.vhinnovation@gmail.com</a>
         </div>
     </div>
 
-    <header class="bg-white shadow-sm sticky top-0 z-40">
+    <header class="bg-white shadow-sm sticky top-0 z-40 transition-all duration-300" id="main-header">
         <div class="container mx-auto px-4 py-3">
             <div class="flex items-center justify-between">
                 <a href="index.html" class="flex items-center gap-2">
@@ -81,11 +98,12 @@
                 </a>
 
                 <nav class="hidden lg:flex items-center gap-8 font-heading font-medium text-primary">
-                    <a href="index.html" class="hover:text-secondary transition">Home</a>
-                    <a href="about.html" class="text-secondary">About</a>
-                    <a href="services-s2.html" class="hover:text-secondary transition">Products</a>
-                    <a href="services-s1.html" class="hover:text-secondary transition">Services</a>
-                    <a href="contact.html" class="bg-secondary text-white px-6 py-2 rounded hover:bg-primary transition text-sm uppercase">Get A Quote</a>
+                    <a href="index.html" class="hover:text-secondary transition relative after:content-[''] after:absolute after:w-0 after:h-0.5 after:bg-secondary after:bottom-[-4px] after:left-0 hover:after:w-full after:transition-all after:duration-300">Home</a>
+                    <a href="about.html" class="text-secondary relative after:content-[''] after:absolute after:w-full after:h-0.5 after:bg-secondary after:bottom-[-4px] after:left-0">About</a>
+                    <a href="services-s2.html" class="hover:text-secondary transition relative after:content-[''] after:absolute after:w-0 after:h-0.5 after:bg-secondary after:bottom-[-4px] after:left-0 hover:after:w-full after:transition-all after:duration-300">Products</a>
+                    <a href="services-s1.html" class="hover:text-secondary transition relative after:content-[''] after:absolute after:w-0 after:h-0.5 after:bg-secondary after:bottom-[-4px] after:left-0 hover:after:w-full after:transition-all after:duration-300">Services</a>
+                    <a href="contact.html" class="hover:text-secondary transition relative after:content-[''] after:absolute after:w-0 after:h-0.5 after:bg-secondary after:bottom-[-4px] after:left-0 hover:after:w-full after:transition-all after:duration-300">Contact</a>
+                    <button onclick="toggleModal()" class="bg-secondary text-white px-6 py-2 rounded hover:bg-primary transition-colors duration-300 text-sm uppercase shadow-md hover:shadow-lg transform active:scale-95">Get A Quote</button>
                 </nav>
 
                 <button class="lg:hidden text-2xl text-primary">
@@ -95,12 +113,15 @@
         </div>
     </header>
 
-    <section class="relative bg-primary py-24 lg:py-32 overflow-hidden">
+    <section class="relative bg-primary py-24 lg:py-32 overflow-hidden flex items-center">
         <div class="map-bg"></div>
+        <div class="absolute right-0 top-0 w-1/2 h-full bg-white opacity-5 -skew-x-12 translate-x-20"></div>
         <div class="container mx-auto px-4 relative z-10 text-center">
-            <h1 class="text-4xl lg:text-5xl font-heading font-bold text-white mb-4 animate-fade-in-up">About Us</h1>
-            <p class="text-gray-300 text-lg max-w-2xl mx-auto animate-fade-in-up delay-100">
-                Manufacturing of all kinds of Precision Machine Components Under One Roof
+            <span class="text-secondary font-bold uppercase tracking-widest text-sm mb-4 block gsap-reveal">Know More</span>
+            <h1 class="text-4xl lg:text-6xl font-heading font-bold text-white mb-6 gsap-reveal">About Us</h1>
+            <div class="w-24 h-1 bg-secondary mx-auto mb-6 rounded-full gsap-reveal"></div>
+            <p class="text-gray-300 text-lg max-w-2xl mx-auto leading-relaxed gsap-reveal">
+                Manufacturing of all kinds of Precision Machine Components Under One Roof.
             </p>
         </div>
     </section>
@@ -109,7 +130,7 @@
         <div class="container mx-auto px-4">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                 
-                <div class="reveal">
+                <div class="gsap-reveal">
                     <div class="flex items-center gap-4 mb-6">
                         <span class="bg-secondary w-12 h-1 block"></span>
                         <span class="text-primary font-bold uppercase tracking-widest text-sm">Who We Are</span>
@@ -119,43 +140,44 @@
                     </h2>
                     
                     <p class="mb-6 leading-relaxed text-gray-600">
-                        The journey begins in 2017 with the establishment of VH Innovation[cite: 25]. We are growing rapidly to become the leading manufacturers and suppliers of all types of engineering components[cite: 26]. 
+                        The journey begins in 2017 with the establishment of VH Innovation. We are growing rapidly to become the leading manufacturers and suppliers of all types of engineering components. 
                     </p>
                     <p class="mb-6 leading-relaxed text-gray-600">
-                        We are one of the few companies to offer a comprehensive line of engineering components of our own manufacture[cite: 27]. We are located at Vadodara, the business capital of the fastest growing state of Gujarat in India[cite: 29].
+                        We are one of the few companies to offer a comprehensive line of engineering components of our own manufacture. We are located at Vadodara, the business capital of the fastest growing state of Gujarat in India.
                     </p>
 
-                    <div class="bg-lightGray p-6 border-l-4 border-secondary mb-8">
+                    <div class="bg-lightGray p-6 border-l-4 border-secondary mb-8 shadow-sm">
                         <p class="font-medium text-primary italic">
-                            "ISO 9001:2015 Certified Company - Manufacturing of all kinds of Precision Machine Components Under One Roof"[cite: 3, 4].
+                            "ISO 9001:2015 Certified Company - Manufacturing of all kinds of Precision Machine Components Under One Roof".
                         </p>
                     </div>
 
                     <div class="grid grid-cols-2 gap-6">
                         <div class="flex items-start gap-4">
-                            <i class="fa fa-award text-secondary text-3xl"></i>
+                            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-lightGray flex items-center justify-center text-secondary text-xl"><i class="fa fa-award"></i></div>
                             <div>
                                 <h4 class="font-bold text-primary">15 Years</h4>
-                                <p class="text-sm">Of Experience [cite: 12]</p>
+                                <p class="text-sm">Of Experience </p>
                             </div>
                         </div>
                         <div class="flex items-start gap-4">
-                            <i class="fa fa-industry text-secondary text-3xl"></i>
+                            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-lightGray flex items-center justify-center text-secondary text-xl"><i class="fa fa-industry"></i></div>
                             <div>
                                 <h4 class="font-bold text-primary">Custom Solutions</h4>
-                                <p class="text-sm">Expert Technical Support [cite: 8, 9]</p>
+                                <p class="text-sm">Expert Technical Support </p>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="relative reveal delay-200">
-                    <div class="relative z-10 rounded-lg overflow-hidden shadow-2xl">
-                        <img src="assets/images/about-main.jpg" onerror="this.src='https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80'" alt="Factory Floor" class="w-full object-cover">
+                <div class="relative gsap-reveal">
+                    <div class="relative z-10 rounded-lg overflow-hidden shadow-soft group">
+                        <div class="absolute inset-0 bg-primary opacity-0 group-hover:opacity-20 transition duration-500 z-20"></div>
+                        <img src="assets/images/about-main.jpg" onerror="this.src='https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80'" alt="Factory Floor" class="w-full h-[500px] object-cover transform group-hover:scale-105 transition duration-700">
                     </div>
                     <div class="absolute -bottom-10 -left-10 z-20 bg-secondary text-white p-8 rounded shadow-xl hidden md:block">
                         <h3 class="text-4xl font-bold mb-1">100+</h3>
-                        <p class="text-sm font-medium uppercase">Satisfied Clients</p>
+                        <p class="text-sm font-medium uppercase tracking-wider">Satisfied Clients</p>
                     </div>
                 </div>
 
@@ -163,27 +185,27 @@
         </div>
     </section>
 
-    <section class="py-20 bg-lightGray relative">
+    <section class="py-24 bg-lightGray relative">
         <div class="container mx-auto px-4">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 
-                <div class="bg-white p-10 rounded-lg shadow-sm hover:shadow-xl transition duration-300 reveal group border-t-4 border-transparent hover:border-secondary">
-                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-primary transition">
-                        <i class="fa fa-bullseye text-3xl text-primary group-hover:text-white transition"></i>
+                <div class="bg-white p-10 rounded-lg shadow-soft hover:shadow-2xl transition-all duration-300 gsap-reveal group border-t-4 border-transparent hover:border-secondary">
+                    <div class="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mb-6 group-hover:bg-primary transition-colors duration-300">
+                        <i class="fa fa-bullseye text-3xl text-primary group-hover:text-white transition-colors"></i>
                     </div>
-                    <h3 class="text-2xl font-heading font-bold text-primary mb-4">Our Mission [cite: 34]</h3>
-                    <p class="text-gray-600 leading-relaxed">
-                        To give customer satisfaction through high quality products and the best services with competitive pricing[cite: 35]. We endeavor to meet the parameters of quality with our passion.
+                    <h3 class="text-2xl font-heading font-bold text-primary mb-4">Our Mission </h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        To give customer satisfaction through high quality products and the best services with competitive pricing. We endeavor to meet the parameters of quality with our passion.
                     </p>
                 </div>
 
-                <div class="bg-white p-10 rounded-lg shadow-sm hover:shadow-xl transition duration-300 reveal delay-100 group border-t-4 border-transparent hover:border-secondary">
-                    <div class="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-secondary transition">
-                        <i class="fa fa-eye text-3xl text-secondary group-hover:text-white transition"></i>
+                <div class="bg-white p-10 rounded-lg shadow-soft hover:shadow-2xl transition-all duration-300 gsap-reveal group border-t-4 border-transparent hover:border-secondary">
+                    <div class="w-16 h-16 bg-orange-50 rounded-full flex items-center justify-center mb-6 group-hover:bg-secondary transition-colors duration-300">
+                        <i class="fa fa-eye text-3xl text-secondary group-hover:text-white transition-colors"></i>
                     </div>
-                    <h3 class="text-2xl font-heading font-bold text-primary mb-4">Our Vision [cite: 36]</h3>
-                    <p class="text-gray-600 leading-relaxed">
-                        Our vision is our driving force to ensure that our clients receive quality products at cost-effective process. Quality, customization, Innovation, and value engineering has been the path through which we have always delivered the right products[cite: 37, 38].
+                    <h3 class="text-2xl font-heading font-bold text-primary mb-4">Our Vision </h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        Our vision is our driving force to ensure that our clients receive quality products at cost-effective process. Quality, customization, Innovation, and value engineering has been the path through which we have always delivered the right products.
                     </p>
                 </div>
 
@@ -191,34 +213,41 @@
         </div>
     </section>
 
-    <section class="py-20 bg-primary text-white relative overflow-hidden">
+    <section class="py-24 bg-primary text-white relative overflow-hidden">
         <div class="map-bg opacity-10"></div>
         <div class="container mx-auto px-4 relative z-10">
-            <div class="text-center mb-16 reveal">
+            <div class="text-center mb-16 gsap-reveal">
                 <span class="text-secondary font-bold uppercase tracking-widest text-sm block mb-2">Our Standards</span>
                 <h2 class="text-3xl lg:text-4xl font-heading font-bold">Quality & Expertise</h2>
+                <div class="w-20 h-1 bg-gray-600 mx-auto mt-4 rounded-full"></div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-                <div class="p-6 border border-white/10 rounded hover:bg-white/5 transition reveal">
-                    <i class="fa fa-check-circle text-4xl text-secondary mb-6"></i>
-                    <h4 class="text-xl font-bold mb-4">Quality Assurance</h4>
+                <div class="p-8 border border-white/10 rounded-lg hover:bg-white/5 transition duration-300 gsap-reveal hover:-translate-y-2">
+                    <div class="w-20 h-20 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa fa-check-circle text-4xl text-secondary"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 font-heading">Quality Assurance</h4>
                     <p class="text-gray-300 text-sm leading-relaxed">
-                        We are proud to say that we have been consistently maintaining impeccable standards of quality which has now become our trademark[cite: 33].
+                        We are proud to say that we have been consistently maintaining impeccable standards of quality which has now become our trademark.
                     </p>
                 </div>
-                <div class="p-6 border border-white/10 rounded hover:bg-white/5 transition reveal delay-100">
-                    <i class="fa fa-tools text-4xl text-secondary mb-6"></i>
-                    <h4 class="text-xl font-bold mb-4">Reverse Engineering</h4>
+                <div class="p-8 border border-white/10 rounded-lg hover:bg-white/5 transition duration-300 gsap-reveal hover:-translate-y-2">
+                    <div class="w-20 h-20 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa fa-tools text-4xl text-secondary"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 font-heading">Reverse Engineering</h4>
                     <p class="text-gray-300 text-sm leading-relaxed">
-                        Expert technical support for Reverse Engineering and Precision Machining, including fabrication[cite: 10, 11].
+                        Expert technical support for Reverse Engineering and Precision Machining, including fabrication.
                     </p>
                 </div>
-                <div class="p-6 border border-white/10 rounded hover:bg-white/5 transition reveal delay-200">
-                    <i class="fa fa-shipping-fast text-4xl text-secondary mb-6"></i>
-                    <h4 class="text-xl font-bold mb-4">Reliable Provider</h4>
+                <div class="p-8 border border-white/10 rounded-lg hover:bg-white/5 transition duration-300 gsap-reveal hover:-translate-y-2">
+                    <div class="w-20 h-20 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa fa-shipping-fast text-4xl text-secondary"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 font-heading">Reliable Provider</h4>
                     <p class="text-gray-300 text-sm leading-relaxed">
-                        Reliable Single Source provider with on time delivery and globally competitive pricing[cite: 17, 18].
+                        Reliable Single Source provider with on time delivery and globally competitive pricing.
                     </p>
                 </div>
             </div>
@@ -231,51 +260,106 @@
                 <div>
                     <h3 class="text-primary font-bold text-lg mb-6 flex items-center gap-2"><i class="fa fa-map-marker-alt text-secondary"></i> Address</h3>
                     <p class="text-sm leading-loose mb-4">284/9 Makarpura GIDC,<br>Near Lucky Chokdi, Makarpura,<br>Vadodara, Gujarat, India - 390010</p>
-                    <div class="social-links flex gap-4 mt-6"><a href="https://www.facebook.com/vh.innovation.5" class="text-primary hover:text-secondary text-xl"><i class="fab fa-facebook-f"></i></a></div>
+                    <div class="social-links flex gap-4 mt-6"><a href="https://www.facebook.com/vh.innovation.5" class="text-primary hover:text-secondary text-xl transition transform hover:scale-125"><i class="fab fa-facebook-f"></i></a></div>
                 </div>
                 <div>
                     <h3 class="text-primary font-bold text-lg mb-6 flex items-center gap-2"><i class="fa fa-envelope text-secondary"></i> Contact</h3>
                     <ul class="text-sm space-y-3">
-                        <li><a href="mailto:info.vhinnovation@gmail.com" class="hover:text-secondary">info.vhinnovation@gmail.com</a></li>
-                        <li><a href="mailto:sales1.vhinnovation@gmail.com" class="hover:text-secondary">sales1.vhinnovation@gmail.com</a></li>
+                        <li><a href="mailto:info.vhinnovation@gmail.com" class="hover:text-secondary hover:pl-2 transition-all">info.vhinnovation@gmail.com</a></li>
+                        <li><a href="mailto:sales1.vhinnovation@gmail.com" class="hover:text-secondary hover:pl-2 transition-all">sales1.vhinnovation@gmail.com</a></li>
                     </ul>
                 </div>
                 <div>
                     <h3 class="text-primary font-bold text-lg mb-6 flex items-center gap-2"><i class="fa fa-phone-alt text-secondary"></i> Phone</h3>
                     <ul class="text-sm space-y-3">
-                        <li><a href="tel:+916358902255" class="hover:text-secondary">+91 6358902255</a></li>
-                        <li><a href="tel:+919586286633" class="hover:text-secondary">+91 9586286633</a></li>
+                        <li><a href="tel:+916358902255" class="hover:text-secondary hover:pl-2 transition-all">+91 6358902255</a></li>
+                        <li><a href="tel:+919586286633" class="hover:text-secondary hover:pl-2 transition-all">+91 9586286633</a></li>
                     </ul>
                 </div>
                 <div>
                     <h3 class="text-primary font-bold text-lg mb-6">Quick Links</h3>
                     <ul class="text-sm space-y-2">
-                        <li><a href="index.html" class="hover:text-secondary"><i class="fa fa-angle-right mr-2"></i> Home</a></li>
-                        <li><a href="services-s2.html" class="hover:text-secondary"><i class="fa fa-angle-right mr-2"></i> Products</a></li>
+                        <li><a href="index.html" class="hover:text-secondary hover:pl-2 transition-all"><i class="fa fa-angle-right mr-2"></i> Home</a></li>
+                        <li><a href="services-s2.html" class="hover:text-secondary hover:pl-2 transition-all"><i class="fa fa-angle-right mr-2"></i> Products</a></li>
                     </ul>
                 </div>
             </div>
         </div>
         <div class="border-t border-gray-300 pt-8 text-center text-sm">
-            <p>&copy; 2025 VH Innovation. All Rights Reserved.</p>
+            <p>© 2025 VH Innovation. All Rights Reserved.</p>
         </div>
     </footer>
 
+    <div id="contactModal" class="modal fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 backdrop-blur-sm p-4">
+        <div class="modal-content bg-white w-full max-w-lg rounded-lg shadow-2xl overflow-hidden relative">
+            <button onclick="toggleModal()" class="absolute top-4 right-4 text-gray-500 hover:text-secondary text-2xl transition-transform hover:rotate-90">×</button>
+            <div class="bg-primary p-6 text-white text-center">
+                <h3 class="text-2xl font-heading font-bold">Request A Quote</h3>
+                <p class="text-sm opacity-90">Fill out the form and we'll get back to you shortly.</p>
+            </div>
+            <div class="p-8">
+                <form>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                            <input type="text" class="w-full border border-gray-300 rounded px-4 py-2 focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary transition" placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                            <input type="email" class="w-full border border-gray-300 rounded px-4 py-2 focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary transition" placeholder="john@example.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Requirement</label>
+                            <textarea rows="3" class="w-full border border-gray-300 rounded px-4 py-2 focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary transition" placeholder="Describe your needs..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-secondary text-white font-bold py-3 rounded hover:bg-primary transition uppercase tracking-wide shadow hover:shadow-lg">Send Request</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <script>
-        function reveal() {
-            var reveals = document.querySelectorAll(".reveal");
-            for (var i = 0; i < reveals.length; i++) {
-                var windowHeight = window.innerHeight;
-                var elementTop = reveals[i].getBoundingClientRect().top;
-                var elementVisible = 150;
-                if (elementTop < windowHeight - elementVisible) {
-                    reveals[i].classList.add("active");
-                }
-            }
+        // 1. Initialize Lenis (Lazy Smooth Scrolling)
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            smooth: true
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
         }
-        window.addEventListener("scroll", reveal);
-        // Trigger once on load
-        reveal();
+        requestAnimationFrame(raf);
+
+        // 2. Initialize GSAP
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 3. Scroll Reveal Animations
+        const revealElements = document.querySelectorAll(".gsap-reveal");
+        revealElements.forEach(element => {
+            gsap.fromTo(element, 
+                { opacity: 0, y: 50 },
+                {
+                    opacity: 1, 
+                    y: 0, 
+                    duration: 1, 
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: element,
+                        start: "top 85%",
+                        toggleActions: "play none none reverse"
+                    }
+                }
+            );
+        });
+
+        // 4. Modal Function
+        function toggleModal() {
+            document.getElementById('contactModal').classList.toggle('active');
+        }
     </script>
 
 </body>

@@ -15,6 +15,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 
     <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+
     <script>
         tailwind.config = {
             theme: {
@@ -30,14 +35,8 @@
                         sans: ['Roboto', 'sans-serif'],
                         heading: ['Poppins', 'sans-serif'],
                     },
-                    animation: {
-                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
-                    },
-                    keyframes: {
-                        fadeInUp: {
-                            '0%': { opacity: '0', transform: 'translateY(20px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
-                        }
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(0,0,0,0.08)',
                     }
                 }
             }
@@ -45,7 +44,21 @@
     </script>
 
     <style>
-        html { scroll-behavior: smooth; }
+        /* Smooth Scroll Setup */
+        html.lenis { width: auto; min-height: 100%; }
+        .lenis.lenis-smooth { scroll-behavior: auto; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #fd5f17; border-radius: 4px; }
+
+        /* Utils */
+        .gsap-reveal { opacity: 0; transform: translateY(30px); }
+
+        /* Map Background Pattern */
         .map-bg {
             background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/World_map_blank_without_borders.svg/2000px-World_map_blank_without_borders.svg.png');
             background-size: cover;
@@ -53,27 +66,31 @@
             opacity: 0.05;
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
         }
-        /* Product Card Hover Effect */
-        .product-card { transition: all 0.3s ease-in-out; }
-        .product-card:hover { transform: translateY(-10px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+
+        /* Modal Transitions */
+        .modal { transition: opacity 0.3s ease, visibility 0.3s ease; opacity: 0; visibility: hidden; }
+        .modal.active { opacity: 1; visibility: visible; }
+        .modal-content { transform: scale(0.9); transition: transform 0.3s ease; }
+        .modal.active .modal-content { transform: scale(1); }
     </style>
 </head>
 
-<body class="font-sans text-textGray antialiased bg-white">
+<body class="font-sans text-textGray antialiased bg-white overflow-x-hidden">
 
-    <a href="https://api.whatsapp.com/send?phone=916358902255" class="fixed w-[60px] h-[60px] bottom-[40px] right-[40px] bg-[#25D366] text-white rounded-full text-center text-[30px] shadow-lg z-50 flex items-center justify-center hover:scale-110 transition-transform duration-300" target="_blank">
+    <a href="https://api.whatsapp.com/send?phone=916358902255" class="fixed w-[60px] h-[60px] bottom-[40px] right-[40px] bg-[#25D366] text-white rounded-full text-center text-[30px] shadow-lg z-50 flex items-center justify-center hover:scale-110 hover:shadow-green-500/50 transition-all duration-300 ease-out" target="_blank">
         <i class="fab fa-whatsapp"></i>
     </a>
 
     <div class="bg-white py-2 border-b border-gray-100 hidden md:block">
         <div class="container mx-auto px-4 flex justify-end items-center gap-6 text-sm text-primary font-medium">
-            <a href="tel:+916358902255" class="hover:text-secondary transition"><i class="fa fa-phone mr-2 text-secondary"></i> +91 6358902255</a>
-            <a href="mailto:sales1.vhinnovation@gmail.com" class="hover:text-secondary transition"><i class="fa fa-envelope mr-2 text-secondary"></i> sales1.vhinnovation@gmail.com</a>
+            <a href="tel:+916358902255" class="hover:text-secondary transition transform hover:-translate-y-0.5 inline-block"><i class="fa fa-phone mr-2 text-secondary"></i> +91 6358902255</a>
+            <a href="mailto:sales1.vhinnovation@gmail.com" class="hover:text-secondary transition transform hover:-translate-y-0.5 inline-block"><i class="fa fa-envelope mr-2 text-secondary"></i> sales1.vhinnovation@gmail.com</a>
         </div>
     </div>
 
-    <header class="bg-white shadow-sm sticky top-0 z-40">
+    <header class="bg-white shadow-sm sticky top-0 z-40 transition-all duration-300" id="main-header">
         <div class="container mx-auto px-4 py-3">
             <div class="flex items-center justify-between">
                 <a href="index.html" class="flex items-center gap-2">
@@ -81,11 +98,13 @@
                 </a>
 
                 <nav class="hidden lg:flex items-center gap-8 font-heading font-medium text-primary">
-                    <a href="index.html" class="hover:text-secondary transition">Home</a>
-                    <a href="about.html" class="hover:text-secondary transition">About</a>
-                    <a href="services-s2.html" class="text-secondary">Products</a>
-                    <a href="services-s1.html" class="hover:text-secondary transition">Services</a>
-                    <a href="contact.html" class="bg-secondary text-white px-6 py-2 rounded hover:bg-primary transition text-sm uppercase">Get A Quote</a>
+                    <a href="index.html" class="hover:text-secondary transition relative after:content-[''] after:absolute after:w-0 after:h-0.5 after:bg-secondary after:bottom-[-4px] after:left-0 hover:after:w-full after:transition-all after:duration-300">Home</a>
+                    <a href="about.html" class="hover:text-secondary transition relative after:content-[''] after:absolute after:w-0 after:h-0.5 after:bg-secondary after:bottom-[-4px] after:left-0 hover:after:w-full after:transition-all after:duration-300">About</a>
+                    <a href="services-s2.html" class="text-secondary relative after:content-[''] after:absolute after:w-full after:h-0.5 after:bg-secondary after:bottom-[-4px] after:left-0">Products</a>
+                    <a href="services-s1.html" class="hover:text-secondary transition relative after:content-[''] after:absolute after:w-0 after:h-0.5 after:bg-secondary after:bottom-[-4px] after:left-0 hover:after:w-full after:transition-all after:duration-300">Services</a>
+                     <a href="contact.html" class="hover:text-secondary transition relative after:content-[''] after:absolute after:w-0 after:h-0.5 after:bg-secondary after:bottom-[-4px] after:left-0 hover:after:w-full after:transition-all after:duration-300">Contact</a> 
+
+                    <button onclick="toggleModal()" class="bg-secondary text-white px-6 py-2 rounded hover:bg-primary transition-colors duration-300 text-sm uppercase shadow-md hover:shadow-lg transform active:scale-95">Get A Quote</button>
                 </nav>
 
                 <button class="lg:hidden text-2xl text-primary">
@@ -95,12 +114,15 @@
         </div>
     </header>
 
-    <section class="relative bg-primary py-24 lg:py-32 overflow-hidden">
+    <section class="relative bg-primary py-24 lg:py-32 overflow-hidden flex items-center">
         <div class="map-bg"></div>
+        <div class="absolute right-0 top-0 w-1/2 h-full bg-white opacity-5 -skew-x-12 translate-x-20"></div>
         <div class="container mx-auto px-4 relative z-10 text-center">
-            <h1 class="text-4xl lg:text-5xl font-heading font-bold text-white mb-4 animate-fade-in-up">Our Products</h1>
-            <p class="text-gray-300 text-lg max-w-2xl mx-auto animate-fade-in-up delay-100">
-                [cite_start]Delivering the Best Global Industry Solutions with Precision & Quality[cite: 7].
+            <span class="text-secondary font-bold uppercase tracking-widest text-sm mb-4 block gsap-reveal">What We Manufacture</span>
+            <h1 class="text-4xl lg:text-6xl font-heading font-bold text-white mb-6 gsap-reveal">Our Products</h1>
+            <div class="w-24 h-1 bg-secondary mx-auto mb-6 rounded-full gsap-reveal"></div>
+            <p class="text-gray-300 text-lg max-w-2xl mx-auto leading-relaxed gsap-reveal">
+                Delivering the Best Global Industry Solutions with Precision & Quality.
             </p>
         </div>
     </section>
@@ -108,143 +130,143 @@
     <section class="py-20 bg-gray-50">
         <div class="container mx-auto px-4">
             
-            <div class="text-center mb-16">
-                <span class="text-secondary font-bold uppercase tracking-widest text-sm block mb-2">What We Manufacture</span>
+            <div class="text-center mb-16 gsap-reveal">
+                <span class="text-secondary font-bold uppercase tracking-widest text-sm block mb-2">Our Portfolio</span>
                 <h2 class="text-3xl lg:text-4xl font-heading font-bold text-primary">Range of Products</h2>
-                <div class="w-20 h-1 bg-secondary mx-auto mt-4"></div>
+                <div class="w-20 h-1 bg-secondary mx-auto mt-4 rounded-full"></div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
 
-                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden group">
+                <div class="bg-white rounded-lg shadow-soft overflow-hidden group hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 gsap-reveal">
                     <div class="h-64 bg-gray-100 flex items-center justify-center p-4 relative overflow-hidden">
                         <img src="assets/images/services/shaft.jpg" alt="Metal Shaft" class="max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition duration-500">
                     </div>
                     <div class="p-6">
                         <h3 class="text-xl font-bold text-primary mb-2 group-hover:text-secondary transition">Metal Shafts</h3>
-                        [cite_start]<p class="text-sm text-gray-500 mb-4 line-clamp-2">Splined shafts, heavy machinery parts, and custom drive shafts[cite: 76].</p>
-                        <a href="#" class="text-secondary font-bold text-sm uppercase tracking-wide hover:underline">View Details</a>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-2">Splined shafts, heavy machinery parts, and custom drive shafts.</p>
+                        <a href="#" class="text-secondary font-bold text-xs uppercase tracking-widest hover:text-primary transition">View Details <i class="fa fa-arrow-right ml-1"></i></a>
                     </div>
                 </div>
 
-                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden group">
+                <div class="bg-white rounded-lg shadow-soft overflow-hidden group hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 gsap-reveal">
                     <div class="h-64 bg-gray-100 flex items-center justify-center p-4 relative overflow-hidden">
                         <img src="assets/images/services/cnc-components.jpg" alt="CNC Parts" class="max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition duration-500">
                     </div>
                     <div class="p-6">
                         <h3 class="text-xl font-bold text-primary mb-2 group-hover:text-secondary transition">CNC Machining Parts</h3>
-                        [cite_start]<p class="text-sm text-gray-500 mb-4 line-clamp-2">Precision machined components tailored for CNC applications[cite: 69].</p>
-                        <a href="#" class="text-secondary font-bold text-sm uppercase tracking-wide hover:underline">View Details</a>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-2">Precision machined components tailored for CNC applications.</p>
+                        <a href="#" class="text-secondary font-bold text-xs uppercase tracking-widest hover:text-primary transition">View Details <i class="fa fa-arrow-right ml-1"></i></a>
                     </div>
                 </div>
 
-                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden group">
+                <div class="bg-white rounded-lg shadow-soft overflow-hidden group hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 gsap-reveal">
                     <div class="h-64 bg-gray-100 flex items-center justify-center p-4 relative overflow-hidden">
                         <img src="assets/images/services/vmc-machined-parts.jpg" alt="VMC Parts" class="max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition duration-500">
                     </div>
                     <div class="p-6">
                         <h3 class="text-xl font-bold text-primary mb-2 group-hover:text-secondary transition">VMC Machining Parts</h3>
-                        [cite_start]<p class="text-sm text-gray-500 mb-4 line-clamp-2">High-quality VMC machined components for complex geometries[cite: 69].</p>
-                        <a href="#" class="text-secondary font-bold text-sm uppercase tracking-wide hover:underline">View Details</a>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-2">High-quality VMC machined components for complex geometries.</p>
+                        <a href="#" class="text-secondary font-bold text-xs uppercase tracking-widest hover:text-primary transition">View Details <i class="fa fa-arrow-right ml-1"></i></a>
                     </div>
                 </div>
 
-                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden group">
+                <div class="bg-white rounded-lg shadow-soft overflow-hidden group hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 gsap-reveal">
                     <div class="h-64 bg-gray-100 flex items-center justify-center p-4 relative overflow-hidden">
                         <img src="assets/images/services/metal-bushes.jpg" alt="Metal Bushes" class="max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition duration-500">
                     </div>
                     <div class="p-6">
                         <h3 class="text-xl font-bold text-primary mb-2 group-hover:text-secondary transition">Metal Bushes</h3>
-                        [cite_start]<p class="text-sm text-gray-500 mb-4 line-clamp-2">Durable metal bushings and sleeves for industrial machinery[cite: 69].</p>
-                        <a href="#" class="text-secondary font-bold text-sm uppercase tracking-wide hover:underline">View Details</a>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-2">Durable metal bushings and sleeves for industrial machinery.</p>
+                        <a href="#" class="text-secondary font-bold text-xs uppercase tracking-widest hover:text-primary transition">View Details <i class="fa fa-arrow-right ml-1"></i></a>
                     </div>
                 </div>
 
-                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden group">
+                <div class="bg-white rounded-lg shadow-soft overflow-hidden group hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 gsap-reveal">
                     <div class="h-64 bg-gray-100 flex items-center justify-center p-4 relative overflow-hidden">
                         <img src="assets/images/services/MetalFlange.jpg" alt="Metal Flange" class="max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition duration-500">
                     </div>
                     <div class="p-6">
                         <h3 class="text-xl font-bold text-primary mb-2 group-hover:text-secondary transition">Metal Flanges</h3>
-                        [cite_start]<p class="text-sm text-gray-500 mb-4 line-clamp-2">SS Flanges, SAE Flanges, and custom industrial fittings[cite: 74].</p>
-                        <a href="#" class="text-secondary font-bold text-sm uppercase tracking-wide hover:underline">View Details</a>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-2">SS Flanges, SAE Flanges, and custom industrial fittings.</p>
+                        <a href="#" class="text-secondary font-bold text-xs uppercase tracking-widest hover:text-primary transition">View Details <i class="fa fa-arrow-right ml-1"></i></a>
                     </div>
                 </div>
 
-                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden group">
+                <div class="bg-white rounded-lg shadow-soft overflow-hidden group hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 gsap-reveal">
                     <div class="h-64 bg-gray-100 flex items-center justify-center p-4 relative overflow-hidden">
                         <img src="assets/images/services/die-mould.jpg" alt="Die & Moulds" class="max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition duration-500">
                     </div>
                     <div class="p-6">
                         <h3 class="text-xl font-bold text-primary mb-2 group-hover:text-secondary transition">Die & Moulds</h3>
-                        [cite_start]<p class="text-sm text-gray-500 mb-4 line-clamp-2">Injection Moulding, press tools, and precision dies[cite: 50].</p>
-                        <a href="#" class="text-secondary font-bold text-sm uppercase tracking-wide hover:underline">View Details</a>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-2">Injection Moulding, press tools, and precision dies.</p>
+                        <a href="#" class="text-secondary font-bold text-xs uppercase tracking-widest hover:text-primary transition">View Details <i class="fa fa-arrow-right ml-1"></i></a>
                     </div>
                 </div>
 
-                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden group">
+                <div class="bg-white rounded-lg shadow-soft overflow-hidden group hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 gsap-reveal">
                     <div class="h-64 bg-gray-100 flex items-center justify-center p-4 relative overflow-hidden">
                         <img src="assets/images/services/ClevisPin.jpg" alt="Pins" class="max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition duration-500">
                     </div>
                     <div class="p-6">
                         <h3 class="text-xl font-bold text-primary mb-2 group-hover:text-secondary transition">Industrial Pins</h3>
-                        [cite_start]<p class="text-sm text-gray-500 mb-4 line-clamp-2">Clevis Pins, Cotter Pins, and Dowel Pins for assemblies[cite: 74].</p>
-                        <a href="#" class="text-secondary font-bold text-sm uppercase tracking-wide hover:underline">View Details</a>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-2">Clevis Pins, Cotter Pins, and Dowel Pins for assemblies.</p>
+                        <a href="#" class="text-secondary font-bold text-xs uppercase tracking-widest hover:text-primary transition">View Details <i class="fa fa-arrow-right ml-1"></i></a>
                     </div>
                 </div>
 
-                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden group">
+                <div class="bg-white rounded-lg shadow-soft overflow-hidden group hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 gsap-reveal">
                     <div class="h-64 bg-gray-100 flex items-center justify-center p-4 relative overflow-hidden">
                         <img src="assets/images/services/metal-fabrication_-the-original.png" alt="Fabrication" class="max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition duration-500">
                     </div>
                     <div class="p-6">
                         <h3 class="text-xl font-bold text-primary mb-2 group-hover:text-secondary transition">Sheet Metal Fabrication</h3>
-                        [cite_start]<p class="text-sm text-gray-500 mb-4 line-clamp-2">Heavy fabrication and custom sheet metal components[cite: 11].</p>
-                        <a href="#" class="text-secondary font-bold text-sm uppercase tracking-wide hover:underline">View Details</a>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-2">Heavy fabrication and custom sheet metal components.</p>
+                        <a href="#" class="text-secondary font-bold text-xs uppercase tracking-widest hover:text-primary transition">View Details <i class="fa fa-arrow-right ml-1"></i></a>
                     </div>
                 </div>
 
-                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden group">
+                <div class="bg-white rounded-lg shadow-soft overflow-hidden group hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 gsap-reveal">
                     <div class="h-64 bg-gray-100 flex items-center justify-center p-4 relative overflow-hidden">
                         <img src="assets/images/services/3Dspares.jpg" alt="3D Printing" class="max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition duration-500">
                     </div>
                     <div class="p-6">
                         <h3 class="text-xl font-bold text-primary mb-2 group-hover:text-secondary transition">3D Printed Parts</h3>
                         <p class="text-sm text-gray-500 mb-4 line-clamp-2">Prototyping and customized 3D printed engineering components.</p>
-                        <a href="#" class="text-secondary font-bold text-sm uppercase tracking-wide hover:underline">View Details</a>
+                        <a href="#" class="text-secondary font-bold text-xs uppercase tracking-widest hover:text-primary transition">View Details <i class="fa fa-arrow-right ml-1"></i></a>
                     </div>
                 </div>
 
-                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden group">
+                <div class="bg-white rounded-lg shadow-soft overflow-hidden group hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 gsap-reveal">
                     <div class="h-64 bg-gray-100 flex items-center justify-center p-4 relative overflow-hidden">
                         <img src="https://via.placeholder.com/400x300?text=Pharma+Parts" alt="Pharma Parts" class="max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition duration-500">
                     </div>
                     <div class="p-6">
                         <h3 class="text-xl font-bold text-primary mb-2 group-hover:text-secondary transition">Pharmaceutical Parts</h3>
-                        [cite_start]<p class="text-sm text-gray-500 mb-4 line-clamp-2">Bottle filling, capsule filling parts, and star wheels[cite: 59].</p>
-                        <a href="#" class="text-secondary font-bold text-sm uppercase tracking-wide hover:underline">View Details</a>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-2">Bottle filling, capsule filling parts, and star wheels.</p>
+                        <a href="#" class="text-secondary font-bold text-xs uppercase tracking-widest hover:text-primary transition">View Details <i class="fa fa-arrow-right ml-1"></i></a>
                     </div>
                 </div>
 
-                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden group">
+                <div class="bg-white rounded-lg shadow-soft overflow-hidden group hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 gsap-reveal">
                     <div class="h-64 bg-gray-100 flex items-center justify-center p-4 relative overflow-hidden">
                         <img src="https://via.placeholder.com/400x300?text=Hydro+Parts" alt="Hydro Parts" class="max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition duration-500">
                     </div>
                     <div class="p-6">
                         <h3 class="text-xl font-bold text-primary mb-2 group-hover:text-secondary transition">Hydro Power Parts</h3>
-                        [cite_start]<p class="text-sm text-gray-500 mb-4 line-clamp-2">Labyrinth Rings, Wearing Rings, and Wicket Gates[cite: 64].</p>
-                        <a href="#" class="text-secondary font-bold text-sm uppercase tracking-wide hover:underline">View Details</a>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-2">Labyrinth Rings, Wearing Rings, and Wicket Gates.</p>
+                        <a href="#" class="text-secondary font-bold text-xs uppercase tracking-widest hover:text-primary transition">View Details <i class="fa fa-arrow-right ml-1"></i></a>
                     </div>
                 </div>
 
-                <div class="product-card bg-white rounded-lg shadow-sm overflow-hidden group">
+                <div class="bg-white rounded-lg shadow-soft overflow-hidden group hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 gsap-reveal">
                     <div class="h-64 bg-gray-100 flex items-center justify-center p-4 relative overflow-hidden">
                         <img src="assets/images/services/injection-moulded-components.jpg" alt="Plastic Parts" class="max-h-full object-contain mix-blend-multiply group-hover:scale-110 transition duration-500">
                     </div>
                     <div class="p-6">
                         <h3 class="text-xl font-bold text-primary mb-2 group-hover:text-secondary transition">Injection Molding</h3>
-                        [cite_start]<p class="text-sm text-gray-500 mb-4 line-clamp-2">High-quality plastic parts and injection moulded components[cite: 50].</p>
-                        <a href="#" class="text-secondary font-bold text-sm uppercase tracking-wide hover:underline">View Details</a>
+                        <p class="text-sm text-gray-500 mb-4 line-clamp-2">High-quality plastic parts and injection moulded components.</p>
+                        <a href="#" class="text-secondary font-bold text-xs uppercase tracking-widest hover:text-primary transition">View Details <i class="fa fa-arrow-right ml-1"></i></a>
                     </div>
                 </div>
 
@@ -252,18 +274,19 @@
         </div>
     </section>
 
-    <section class="py-20 bg-primary text-white">
-        <div class="container mx-auto px-4 text-center">
-            <h2 class="text-3xl font-heading font-bold mb-8">Materials We Work With</h2>
-            <div class="flex flex-wrap justify-center gap-4">
-                [cite_start]<span class="border border-white/30 px-6 py-3 rounded-full hover:bg-secondary hover:border-secondary transition cursor-default">Brass [cite: 21]</span>
-                [cite_start]<span class="border border-white/30 px-6 py-3 rounded-full hover:bg-secondary hover:border-secondary transition cursor-default">Copper [cite: 21]</span>
-                [cite_start]<span class="border border-white/30 px-6 py-3 rounded-full hover:bg-secondary hover:border-secondary transition cursor-default">Aluminium [cite: 21]</span>
-                [cite_start]<span class="border border-white/30 px-6 py-3 rounded-full hover:bg-secondary hover:border-secondary transition cursor-default">Stainless Steel (304/316/410) [cite: 21]</span>
-                [cite_start]<span class="border border-white/30 px-6 py-3 rounded-full hover:bg-secondary hover:border-secondary transition cursor-default">Titanium [cite: 21]</span>
-                [cite_start]<span class="border border-white/30 px-6 py-3 rounded-full hover:bg-secondary hover:border-secondary transition cursor-default">Mild Steel [cite: 21]</span>
-                [cite_start]<span class="border border-white/30 px-6 py-3 rounded-full hover:bg-secondary hover:border-secondary transition cursor-default">Teflon/PTFE [cite: 22]</span>
-                [cite_start]<span class="border border-white/30 px-6 py-3 rounded-full hover:bg-secondary hover:border-secondary transition cursor-default">Nylocast [cite: 22]</span>
+    <section class="py-24 bg-primary text-white relative overflow-hidden">
+        <div class="map-bg opacity-10"></div>
+        <div class="container mx-auto px-4 relative z-10 text-center">
+            <h2 class="text-3xl font-heading font-bold mb-10 gsap-reveal">Materials We Work With</h2>
+            <div class="flex flex-wrap justify-center gap-4 gsap-reveal">
+                <span class="border border-white/20 bg-white/5 px-8 py-3 rounded-full hover:bg-secondary hover:border-secondary transition-all duration-300 cursor-default shadow-lg hover:shadow-orange-500/50 transform hover:-translate-y-1">Brass </span>
+                <span class="border border-white/20 bg-white/5 px-8 py-3 rounded-full hover:bg-secondary hover:border-secondary transition-all duration-300 cursor-default shadow-lg hover:shadow-orange-500/50 transform hover:-translate-y-1">Copper </span>
+                <span class="border border-white/20 bg-white/5 px-8 py-3 rounded-full hover:bg-secondary hover:border-secondary transition-all duration-300 cursor-default shadow-lg hover:shadow-orange-500/50 transform hover:-translate-y-1">Aluminium </span>
+                <span class="border border-white/20 bg-white/5 px-8 py-3 rounded-full hover:bg-secondary hover:border-secondary transition-all duration-300 cursor-default shadow-lg hover:shadow-orange-500/50 transform hover:-translate-y-1">Stainless Steel (304/316/410) </span>
+                <span class="border border-white/20 bg-white/5 px-8 py-3 rounded-full hover:bg-secondary hover:border-secondary transition-all duration-300 cursor-default shadow-lg hover:shadow-orange-500/50 transform hover:-translate-y-1">Titanium </span>
+                <span class="border border-white/20 bg-white/5 px-8 py-3 rounded-full hover:bg-secondary hover:border-secondary transition-all duration-300 cursor-default shadow-lg hover:shadow-orange-500/50 transform hover:-translate-y-1">Mild Steel </span>
+                <span class="border border-white/20 bg-white/5 px-8 py-3 rounded-full hover:bg-secondary hover:border-secondary transition-all duration-300 cursor-default shadow-lg hover:shadow-orange-500/50 transform hover:-translate-y-1">Teflon/PTFE </span>
+                <span class="border border-white/20 bg-white/5 px-8 py-3 rounded-full hover:bg-secondary hover:border-secondary transition-all duration-300 cursor-default shadow-lg hover:shadow-orange-500/50 transform hover:-translate-y-1">Nylocast </span>
             </div>
         </div>
     </section>
@@ -274,35 +297,106 @@
                 <div>
                     <h3 class="text-primary font-bold text-lg mb-6 flex items-center gap-2"><i class="fa fa-map-marker-alt text-secondary"></i> Address</h3>
                     <p class="text-sm leading-loose mb-4">284/9 Makarpura GIDC,<br>Near Lucky Chokdi, Makarpura,<br>Vadodara, Gujarat, India - 390010</p>
-                    <div class="social-links flex gap-4 mt-6"><a href="https://www.facebook.com/vh.innovation.5" class="text-primary hover:text-secondary text-xl"><i class="fab fa-facebook-f"></i></a></div>
+                    <div class="social-links flex gap-4 mt-6"><a href="https://www.facebook.com/vh.innovation.5" class="text-primary hover:text-secondary text-xl transition transform hover:scale-125"><i class="fab fa-facebook-f"></i></a></div>
                 </div>
                 <div>
                     <h3 class="text-primary font-bold text-lg mb-6 flex items-center gap-2"><i class="fa fa-envelope text-secondary"></i> Contact</h3>
                     <ul class="text-sm space-y-3">
-                        <li><a href="mailto:info.vhinnovation@gmail.com" class="hover:text-secondary">info.vhinnovation@gmail.com</a></li>
-                        <li><a href="mailto:sales1.vhinnovation@gmail.com" class="hover:text-secondary">sales1.vhinnovation@gmail.com</a></li>
+                        <li><a href="mailto:info.vhinnovation@gmail.com" class="hover:text-secondary hover:pl-2 transition-all">info.vhinnovation@gmail.com</a></li>
+                        <li><a href="mailto:sales1.vhinnovation@gmail.com" class="hover:text-secondary hover:pl-2 transition-all">sales1.vhinnovation@gmail.com</a></li>
                     </ul>
                 </div>
                 <div>
                     <h3 class="text-primary font-bold text-lg mb-6 flex items-center gap-2"><i class="fa fa-phone-alt text-secondary"></i> Phone</h3>
                     <ul class="text-sm space-y-3">
-                        <li><a href="tel:+916358902255" class="hover:text-secondary">+91 6358902255</a></li>
-                        <li><a href="tel:+919586286633" class="hover:text-secondary">+91 9586286633</a></li>
+                        <li><a href="tel:+916358902255" class="hover:text-secondary hover:pl-2 transition-all">+91 6358902255</a></li>
+                        <li><a href="tel:+919586286633" class="hover:text-secondary hover:pl-2 transition-all">+91 9586286633</a></li>
                     </ul>
                 </div>
                 <div>
                     <h3 class="text-primary font-bold text-lg mb-6">Quick Links</h3>
                     <ul class="text-sm space-y-2">
-                        <li><a href="index.html" class="hover:text-secondary"><i class="fa fa-angle-right mr-2"></i> Home</a></li>
-                        <li><a href="services-s2.html" class="hover:text-secondary"><i class="fa fa-angle-right mr-2"></i> Products</a></li>
+                        <li><a href="index.html" class="hover:text-secondary hover:pl-2 transition-all"><i class="fa fa-angle-right mr-2"></i> Home</a></li>
+                        <li><a href="services-s2.html" class="hover:text-secondary hover:pl-2 transition-all"><i class="fa fa-angle-right mr-2"></i> Products</a></li>
                     </ul>
                 </div>
             </div>
         </div>
         <div class="border-t border-gray-300 pt-8 text-center text-sm">
-            <p>&copy; 2025 VH Innovation. All Rights Reserved.</p>
+            <p>© 2025 VH Innovation. All Rights Reserved.</p>
         </div>
     </footer>
 
+    <div id="contactModal" class="modal fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 backdrop-blur-sm p-4">
+        <div class="modal-content bg-white w-full max-w-lg rounded-lg shadow-2xl overflow-hidden relative">
+            <button onclick="toggleModal()" class="absolute top-4 right-4 text-gray-500 hover:text-secondary text-2xl transition-transform hover:rotate-90">×</button>
+            <div class="bg-primary p-6 text-white text-center">
+                <h3 class="text-2xl font-heading font-bold">Request A Quote</h3>
+                <p class="text-sm opacity-90">Fill out the form and we'll get back to you shortly.</p>
+            </div>
+            <div class="p-8">
+                <form>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                            <input type="text" class="w-full border border-gray-300 rounded px-4 py-2 focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary transition" placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                            <input type="email" class="w-full border border-gray-300 rounded px-4 py-2 focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary transition" placeholder="john@example.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Requirement</label>
+                            <textarea rows="3" class="w-full border border-gray-300 rounded px-4 py-2 focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary transition" placeholder="Describe your needs..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-secondary text-white font-bold py-3 rounded hover:bg-primary transition uppercase tracking-wide shadow hover:shadow-lg">Send Request</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Initialize Lenis (Lazy Smooth Scrolling)
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            smooth: true
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // 2. Initialize GSAP
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 3. Scroll Reveal Animations
+        const revealElements = document.querySelectorAll(".gsap-reveal");
+        revealElements.forEach(element => {
+            gsap.fromTo(element, 
+                { opacity: 0, y: 50 },
+                {
+                    opacity: 1, 
+                    y: 0, 
+                    duration: 1, 
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: element,
+                        start: "top 85%",
+                        toggleActions: "play none none reverse"
+                    }
+                }
+            );
+        });
+
+        // 4. Modal Function
+        function toggleModal() {
+            document.getElementById('contactModal').classList.toggle('active');
+        }
+    </script>
 </body>
 </html>
