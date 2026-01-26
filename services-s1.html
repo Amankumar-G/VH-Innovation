@@ -37,6 +37,10 @@
                     },
                     boxShadow: {
                         'soft': '0 10px 40px -10px rgba(0,0,0,0.08)',
+                    },
+                    animation: {
+                        'spin-slow': 'spin 3s linear infinite',
+                        'spin-reverse': 'spin 3s linear infinite reverse',
                     }
                 }
             }
@@ -57,6 +61,26 @@
 
         /* Utils */
         .gsap-reveal { opacity: 0; transform: translateY(30px); }
+
+        /* Loader Styles */
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .gear-assembly {
+            position: relative;
+            width: 100px;
+            height: 100px;
+        }
 
         /* Map Background Pattern */
         .map-bg {
@@ -79,6 +103,45 @@
 
 <body class="font-sans text-textGray antialiased bg-white overflow-x-hidden">
 
+    <div id="preloader" class="loader-wrapper">
+        <div class="gear-assembly mb-6">
+            <i class="fa fa-cog text-[80px] text-primary absolute top-0 left-0 animate-spin-slow origin-center"></i>
+            <i class="fa fa-cog text-[50px] text-secondary absolute bottom-[-10px] right-[-10px] animate-spin-reverse origin-center"></i>
+        </div>
+        <div class="text-center">
+            <h2 class="text-primary font-heading font-bold text-xl tracking-widest uppercase">VH Innovation</h2>
+            <p class="text-secondary text-xs font-medium tracking-[0.3em] mt-1 animate-pulse">MANUFACTURING</p>
+        </div>
+    </div>
+
+    <div id="mobile-menu-overlay" class="fixed inset-0 z-50 bg-white transform translate-x-full transition-transform duration-300 lg:hidden flex flex-col h-full">
+        <div class="flex justify-between items-center p-4 border-b border-gray-100 bg-white">
+            <img src="assets/images/Vhlogo-preview.png" alt="VH Innovation" class="max-h-[50px]">
+            <button id="close-menu-btn" class="w-10 h-10 flex items-center justify-center text-primary text-2xl hover:text-secondary transition bg-gray-50 rounded-full">
+                <i class="fa fa-times"></i>
+            </button>
+        </div>
+
+        <div class="flex-1 flex flex-col items-center justify-center gap-6 overflow-y-auto py-8">
+            <a href="index.html" class="mobile-link text-2xl font-heading font-bold text-primary hover:text-secondary transition transform hover:scale-110">Home</a>
+            <a href="about.html" class="mobile-link text-2xl font-heading font-bold text-primary hover:text-secondary transition transform hover:scale-110">About</a>
+            <a href="services-s2.html" class="mobile-link text-2xl font-heading font-bold text-primary hover:text-secondary transition transform hover:scale-110">Products</a>
+            <a href="services-s1.html" class="mobile-link text-2xl font-heading font-bold text-primary hover:text-secondary transition transform hover:scale-110">Services</a>
+            <a href="contact.html" class="mobile-link text-2xl font-heading font-bold text-primary hover:text-secondary transition transform hover:scale-110">Contact</a>
+            <button onclick="toggleModal(); closeMobileMenu();" class="mt-4 bg-secondary text-white px-8 py-3 rounded font-bold uppercase shadow-lg hover:shadow-orange-500/40">Get A Quote</button>
+        </div>
+
+        <div class="bg-primary text-white p-6 border-t border-gray-800">
+            <div class="grid grid-cols-2 gap-4 text-sm mb-4">
+                <a href="tel:+916358902255" class="flex items-center gap-2 text-gray-300 hover:text-secondary"><i class="fa fa-phone"></i> Call Sales</a>
+                <a href="mailto:sales1@vhinnovation.in" class="flex items-center gap-2 text-gray-300 hover:text-secondary"><i class="fa fa-envelope"></i> Email Us</a>
+            </div>
+            <p class="text-xs text-gray-400 text-center border-t border-gray-700 pt-4">
+                Makarpura GIDC, Vadodara, Gujarat
+            </p>
+        </div>
+    </div>
+
     <a href="https://api.whatsapp.com/send?phone=916358902255" class="fixed w-[60px] h-[60px] bottom-[40px] right-[40px] bg-[#25D366] text-white rounded-full text-center text-[30px] shadow-lg z-50 flex items-center justify-center hover:scale-110 hover:shadow-green-500/50 transition-all duration-300 ease-out" target="_blank">
         <i class="fab fa-whatsapp"></i>
     </a>
@@ -86,7 +149,7 @@
     <div class="bg-white py-2 border-b border-gray-100 hidden md:block">
         <div class="container mx-auto px-4 flex justify-end items-center gap-6 text-sm text-primary font-medium">
             <a href="tel:+916358902255" class="hover:text-secondary transition transform hover:-translate-y-0.5 inline-block"><i class="fa fa-phone mr-2 text-secondary"></i> +91 6358902255</a>
-            <a href="mailto:sales1.vhinnovation@gmail.com" class="hover:text-secondary transition transform hover:-translate-y-0.5 inline-block"><i class="fa fa-envelope mr-2 text-secondary"></i> sales1.vhinnovation@gmail.com</a>
+            <a href="mailto:info@vhinnovation.in" class="hover:text-secondary transition transform hover:-translate-y-0.5 inline-block"><i class="fa fa-envelope mr-2 text-secondary"></i> info@vhinnovation.in</a>
         </div>
     </div>
 
@@ -102,11 +165,11 @@
                     <a href="about.html" class="hover:text-secondary transition relative after:content-[''] after:absolute after:w-0 after:h-0.5 after:bg-secondary after:bottom-[-4px] after:left-0 hover:after:w-full after:transition-all after:duration-300">About</a>
                     <a href="services-s2.html" class="hover:text-secondary transition relative after:content-[''] after:absolute after:w-0 after:h-0.5 after:bg-secondary after:bottom-[-4px] after:left-0 hover:after:w-full after:transition-all after:duration-300">Products</a>
                     <a href="services-s1.html" class="text-secondary relative after:content-[''] after:absolute after:w-full after:h-0.5 after:bg-secondary after:bottom-[-4px] after:left-0">Services</a>
-                     <a href="contact.html" class="hover:text-secondary transition relative after:content-[''] after:absolute after:w-0 after:h-0.5 after:bg-secondary after:bottom-[-4px] after:left-0 hover:after:w-full after:transition-all after:duration-300">Contact</a> 
+                    <a href="contact.html" class="hover:text-secondary transition relative after:content-[''] after:absolute after:w-0 after:h-0.5 after:bg-secondary after:bottom-[-4px] after:left-0 hover:after:w-full after:transition-all after:duration-300">Contact</a> 
                     <button onclick="toggleModal()" class="bg-secondary text-white px-6 py-2 rounded hover:bg-primary transition-colors duration-300 text-sm uppercase shadow-md hover:shadow-lg transform active:scale-95">Get A Quote</button>
                 </nav>
 
-                <button class="lg:hidden text-2xl text-primary">
+                <button id="hamburger-btn" class="lg:hidden text-2xl text-primary w-10 h-10 flex items-center justify-center hover:bg-gray-50 rounded transition">
                     <i class="fa fa-bars"></i>
                 </button>
             </div>
@@ -117,11 +180,11 @@
         <div class="map-bg"></div>
         <div class="absolute right-0 top-0 w-1/2 h-full bg-white opacity-5 -skew-x-12 translate-x-20"></div>
         <div class="container mx-auto px-4 relative z-10 text-center">
-            <span class="text-secondary font-bold uppercase tracking-widest text-sm mb-4 block gsap-reveal">Our Expertise</span>
-            <h1 class="text-4xl lg:text-6xl font-heading font-bold text-white mb-6 gsap-reveal">Our Services</h1>
+            <span class="text-secondary font-bold uppercase tracking-widest text-sm mb-4 block gsap-reveal">Our Capabilities</span>
+            <h1 class="text-4xl lg:text-6xl font-heading font-bold text-white mb-6 gsap-reveal">Engineering Services</h1>
             <div class="w-24 h-1 bg-secondary mx-auto mb-6 rounded-full gsap-reveal"></div>
             <p class="text-gray-300 text-lg max-w-2xl mx-auto leading-relaxed gsap-reveal">
-                Advanced engineering solutions, testing, and reverse engineering services tailored to your needs.
+                Reverse Engineering, Precision Machining, Fabrication & Assembly Solutions for Global Markets
             </p>
         </div>
     </section>
@@ -213,22 +276,26 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
                 <div class="gsap-reveal">
                     <span class="text-secondary font-bold uppercase text-sm mb-2 block tracking-widest">Our Expertise</span>
-                    <h2 class="text-3xl lg:text-4xl font-heading font-bold mb-6 leading-tight">Why Choose Our <br>Services?</h2>
+                    <h2 class="text-3xl lg:text-4xl font-heading font-bold mb-6 leading-tight">Expert Technical Support <br>for Your Needs</h2>
                     <p class="text-gray-300 mb-8 leading-relaxed">
-                        We combine cutting-edge technology with experienced engineering to deliver precise results. Whether you need quality inspection or complex reverse engineering, VH Innovation is your trusted partner.
+                        We provide comprehensive engineering services with over 15 years of experience. From reverse engineering existing parts to custom fabrication, our team delivers precision solutions for all industries.
                     </p>
                     <ul class="space-y-6">
                         <li class="flex items-center gap-5 group">
-                            <div class="w-12 h-12 rounded-full bg-secondary flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition duration-300"><i class="fa fa-ruler-combined"></i></div>
-                            <span class="text-lg font-medium">High Precision Measurement</span>
+                            <div class="w-12 h-12 rounded-full bg-secondary flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition duration-300"><i class="fa fa-hammer"></i></div>
+                            <span class="text-lg font-medium">Reverse Engineering & Design</span>
                         </li>
                         <li class="flex items-center gap-5 group">
-                            <div class="w-12 h-12 rounded-full bg-secondary flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition duration-300"><i class="fa fa-laptop-code"></i></div>
-                            <span class="text-lg font-medium">Advanced CAD/CAM Capabilities</span>
+                            <div class="w-12 h-12 rounded-full bg-secondary flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition duration-300"><i class="fa fa-cog"></i></div>
+                            <span class="text-lg font-medium">Precision Machining (CNC & VMC)</span>
                         </li>
                         <li class="flex items-center gap-5 group">
-                            <div class="w-12 h-12 rounded-full bg-secondary flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition duration-300"><i class="fa fa-clock"></i></div>
-                            <span class="text-lg font-medium">Fast Turnaround Times</span>
+                            <div class="w-12 h-12 rounded-full bg-secondary flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition duration-300"><i class="fa fa-wrench"></i></div>
+                            <span class="text-lg font-medium">Fabrication & Assembly</span>
+                        </li>
+                        <li class="flex items-center gap-5 group">
+                            <div class="w-12 h-12 rounded-full bg-secondary flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition duration-300"><i class="fa fa-clipboard-check"></i></div>
+                            <span class="text-lg font-medium">Quality Assurance & Testing</span>
                         </li>
                     </ul>
                 </div>
@@ -256,8 +323,8 @@
                 <div>
                     <h3 class="text-primary font-bold text-lg mb-6 flex items-center gap-2"><i class="fa fa-envelope text-secondary"></i> Contact</h3>
                     <ul class="text-sm space-y-3">
-                        <li><a href="mailto:info.vhinnovation@gmail.com" class="hover:text-secondary hover:pl-2 transition-all">info.vhinnovation@gmail.com</a></li>
-                        <li><a href="mailto:sales1.vhinnovation@gmail.com" class="hover:text-secondary hover:pl-2 transition-all">sales1.vhinnovation@gmail.com</a></li>
+                        <li><a href="mailto:info@vhinnovation.in" class="hover:text-secondary hover:pl-2 transition-all">info@vhinnovation.in</a></li>
+                        <li><a href="mailto:sales1@vhinnovation.in" class="hover:text-secondary hover:pl-2 transition-all">sales1@vhinnovation.in</a></li>
                     </ul>
                 </div>
                 <div>
@@ -265,6 +332,7 @@
                     <ul class="text-sm space-y-3">
                         <li><a href="tel:+916358902255" class="hover:text-secondary hover:pl-2 transition-all">+91 6358902255</a></li>
                         <li><a href="tel:+919586286633" class="hover:text-secondary hover:pl-2 transition-all">+91 9586286633</a></li>
+                        <li><a href="tel:+916357779255" class="hover:text-secondary hover:pl-2 transition-all">+91 6357779255</a></li>
                     </ul>
                 </div>
                 <div>
@@ -282,30 +350,97 @@
     </footer>
 
     <div id="contactModal" class="modal fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 backdrop-blur-sm p-4">
-        <div class="modal-content bg-white w-full max-w-lg rounded-lg shadow-2xl overflow-hidden relative">
-            <button onclick="toggleModal()" class="absolute top-4 right-4 text-gray-500 hover:text-secondary text-2xl transition-transform hover:rotate-90">×</button>
-            <div class="bg-primary p-6 text-white text-center">
-                <h3 class="text-2xl font-heading font-bold">Request A Quote</h3>
-                <p class="text-sm opacity-90">Fill out the form and we'll get back to you shortly.</p>
-            </div>
-            <div class="p-8">
-                <form>
-                    <div class="space-y-4">
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
-                            <input type="text" class="w-full border border-gray-300 rounded px-4 py-2 focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary transition" placeholder="John Doe">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
-                            <input type="email" class="w-full border border-gray-300 rounded px-4 py-2 focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary transition" placeholder="john@example.com">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Requirement</label>
-                            <textarea rows="3" class="w-full border border-gray-300 rounded px-4 py-2 focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary transition" placeholder="Describe your needs..."></textarea>
-                        </div>
-                        <button type="submit" class="w-full bg-secondary text-white font-bold py-3 rounded hover:bg-primary transition uppercase tracking-wide shadow hover:shadow-lg">Send Request</button>
+        <div class="modal-content bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden relative">
+            <button onclick="toggleModal()" class="absolute top-5 right-5 text-gray-400 hover:text-secondary text-3xl transition-all duration-300 hover:scale-110 hover:rotate-90 z-10">×</button>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Left Side - Info -->
+                <div class="bg-gradient-to-br from-primary to-blue-900 p-8 md:p-10 text-white flex flex-col justify-center">
+                    <div class="mb-8">
+                        <h3 class="text-3xl font-heading font-bold mb-3">Get A Quote</h3>
+                        <p class="text-blue-100 text-sm leading-relaxed">
+                            Ready to bring your precision engineering project to life? Share your requirements with us and let's discuss how we can help.
+                        </p>
                     </div>
-                </form>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center flex-shrink-0 mt-1">
+                                <i class="fa fa-check text-secondary text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Quick Response</h4>
+                                <p class="text-sm text-blue-100">We'll review your requirements and respond within 24 hours</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center flex-shrink-0 mt-1">
+                                <i class="fa fa-check text-secondary text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Expert Consultation</h4>
+                                <p class="text-sm text-blue-100">Our engineers will provide detailed analysis and recommendations</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center flex-shrink-0 mt-1">
+                                <i class="fa fa-check text-secondary text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Competitive Pricing</h4>
+                                <p class="text-sm text-blue-100">Get the best value for precision manufacturing services</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Side - Form -->
+                <div class="p-8 md:p-10">
+                    <form action="https://formspree.io/f/xdagobgr" method="POST">
+                        <input type="hidden" name="subject" value="Quote Request from Website">
+                        
+                        <div class="space-y-5">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-800 mb-2">
+                                    <i class="fa fa-user text-secondary mr-2"></i>Full Name *
+                                </label>
+                                <input type="text" name="name" required class="w-full border-2 border-gray-200 rounded-lg px-4 py-3 focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/20 transition duration-300 placeholder-gray-400" placeholder="">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-800 mb-2">
+                                    <i class="fa fa-envelope text-secondary mr-2"></i>Email Address *
+                                </label>
+                                <input type="email" name="email" required class="w-full border-2 border-gray-200 rounded-lg px-4 py-3 focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/20 transition duration-300 placeholder-gray-400" placeholder="">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-800 mb-2">
+                                    <i class="fa fa-phone text-secondary mr-2"></i>Phone Number *
+                                </label>
+                                <input type="tel" name="phone" required class="w-full border-2 border-gray-200 rounded-lg px-4 py-3 focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/20 transition duration-300 placeholder-gray-400" placeholder="">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-800 mb-2">
+                                    <i class="fa fa-file-alt text-secondary mr-2"></i>Project Details *
+                                </label>
+                                <textarea name="message" required rows="4" class="w-full border-2 border-gray-200 rounded-lg px-4 py-3 focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/20 transition duration-300 resize-none placeholder-gray-400" placeholder="Describe your project requirements, specifications, materials, and any other relevant details..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-gradient-to-r from-secondary to-orange-500 text-white font-bold py-3 px-6 rounded-lg hover:shadow-lg hover:shadow-orange-500/40 transition-all duration-300 uppercase tracking-wider text-sm transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                                <i class="fa fa-paper-plane"></i>
+                                Send Quote Request
+                            </button>
+                            
+                            <p class="text-xs text-gray-500 text-center mt-4">
+                                We'll never share your information. By submitting this form, you agree to our terms.
+                            </p>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
@@ -328,7 +463,50 @@
         // 2. Initialize GSAP
         gsap.registerPlugin(ScrollTrigger);
 
-        // 3. Scroll Reveal Animations
+        // 3. Preloader Logic & Start Animations
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            
+            // Fade out preloader
+            gsap.to(preloader, {
+                opacity: 0,
+                duration: 0.8,
+                ease: "power2.inOut",
+                onComplete: () => {
+                    preloader.style.display = 'none';
+                }
+            });
+        });
+
+        // 4. Mobile Menu Logic
+        const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function openMobileMenu() {
+            mobileMenuOverlay.classList.remove('translate-x-full');
+            // Prevent body scroll
+            document.body.style.overflow = 'hidden';
+            lenis.stop();
+        }
+
+        function closeMobileMenu() {
+            mobileMenuOverlay.classList.add('translate-x-full');
+            // Allow body scroll
+            document.body.style.overflow = '';
+            lenis.start();
+        }
+
+        if(hamburgerBtn) hamburgerBtn.addEventListener('click', openMobileMenu);
+        if(closeMenuBtn) closeMenuBtn.addEventListener('click', closeMobileMenu);
+        
+        // Close menu when clicking a link
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // 5. Scroll Reveal Animations
         const revealElements = document.querySelectorAll(".gsap-reveal");
         revealElements.forEach(element => {
             gsap.fromTo(element, 
@@ -347,7 +525,7 @@
             );
         });
 
-        // 4. Modal Function
+        // 6. Modal Function
         function toggleModal() {
             document.getElementById('contactModal').classList.toggle('active');
         }
